@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feliz 2027 · Mia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas
+      id="sky-canvas"
+      aria-label="Fuegos artificiales de Año Nuevo"
+    ></canvas>
+
+    <!-- Pantalla de inicio elegante -->
+    <div id="entry-screen" class="entry-screen">
+      <div class="entry-card">
+        <span class="entry-kicker">31 de diciembre · 2026</span>
+        <h1 class="entry-title">Una noche para recibir el 2027</h1>
+        <p class="entry-sub">Sube el volumen y entra cuando estés lista.</p>
+        <button id="enter-btn" class="enter-btn" type="button">
+          Entrar a la noche de 2027 ✨
+        </button>
+      </div>
+    </div>
+
+    <!-- Número gigante en el cielo para las últimas 12 campanadas -->
+    <div id="bell-overlay" class="bell-overlay" aria-live="polite">
+      <span id="bell-num" class="bell-num">12</span>
+    </div>
+
+    <!-- Brindis interactivo -->
+    <div id="champagne-overlay" class="champagne-overlay" aria-hidden="true">
+      <div class="flutes-wrap">
+        <svg class="flute left" viewBox="0 0 90 160">
+          <defs>
+            <linearGradient id="champGoldL" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#f7d56c" />
+              <stop offset="50%" stop-color="#fff0a8" />
+              <stop offset="100%" stop-color="#d49b28" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M27,20 L63,20 L58,78 Q45,94 32,78 Z"
+            fill="rgba(255,255,255,0.16)"
+            stroke="rgba(255,244,204,0.85)"
+            stroke-width="2.2"
+          />
+          <path
+            d="M29.5,38 L60.5,38 L57.5,77 Q45,91 32.5,77 Z"
+            fill="url(#champGoldL)"
+            opacity="0.9"
+          />
+          <circle cx="40" cy="54" r="2.2" fill="#fffdf0" opacity="0.8" />
+          <circle cx="49" cy="46" r="1.8" fill="#fffdf0" opacity="0.85" />
+          <circle cx="44" cy="66" r="1.5" fill="#fffdf0" opacity="0.7" />
+          <line
+            x1="45"
+            y1="88"
+            x2="45"
+            y2="140"
+            stroke="rgba(255,244,204,0.85)"
+            stroke-width="3"
+          />
+          <ellipse
+            cx="45"
+            cy="142"
+            rx="18"
+            ry="4.5"
+            fill="rgba(255,244,204,0.75)"
+          />
+        </svg>
+        <svg class="flute right" viewBox="0 0 90 160">
+          <defs>
+            <linearGradient id="champGoldR" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#d49b28" />
+              <stop offset="50%" stop-color="#fff0a8" />
+              <stop offset="100%" stop-color="#f7d56c" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M27,20 L63,20 L58,78 Q45,94 32,78 Z"
+            fill="rgba(255,255,255,0.16)"
+            stroke="rgba(255,244,204,0.85)"
+            stroke-width="2.2"
+          />
+          <path
+            d="M29.5,38 L60.5,38 L57.5,77 Q45,91 32.5,77 Z"
+            fill="url(#champGoldR)"
+            opacity="0.9"
+          />
+          <circle cx="42" cy="50" r="2.2" fill="#fffdf0" opacity="0.8" />
+          <circle cx="51" cy="62" r="1.7" fill="#fffdf0" opacity="0.75" />
+          <circle cx="46" cy="43" r="1.5" fill="#fffdf0" opacity="0.85" />
+          <line
+            x1="45"
+            y1="88"
+            x2="45"
+            y2="140"
+            stroke="rgba(255,244,204,0.85)"
+            stroke-width="3"
+          />
+          <ellipse
+            cx="45"
+            cy="142"
+            rx="18"
+            ry="4.5"
+            fill="rgba(255,244,204,0.75)"
+          />
+        </svg>
+      </div>
+      <p class="clink-caption">¡Chin chin por un 2027 inolvidable!</p>
+    </div>
+
+    <!-- Aviso flotante -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Controles superiores -->
+    <div class="top-bar ui-element">
+      <div class="top-left">
+        <button id="toast-btn" class="icon-pill" type="button" title="Brindar">
+          🥂 Brindar
+        </button>
+      </div>
+      <div class="top-right">
+        <button
+          id="music-btn"
+          class="icon-btn"
+          type="button"
+          title="Música de fondo"
+          aria-label="Alternar música"
+        >
+          🎵
+        </button>
+        <button
+          id="sfx-btn"
+          class="icon-btn"
+          type="button"
+          title="Efectos de pólvora"
+          aria-label="Alternar efectos"
+        >
+          💥
+        </button>
+        <button
+          id="hide-ui-btn"
+          class="icon-btn hide-toggle"
+          type="button"
+          title="Ocultar o mostrar interfaz"
+          aria-label="Ocultar o mostrar interfaz"
+        >
+          👁️
+        </button>
+      </div>
+    </div>
+
+    <!-- Bloque principal inferior -->
+    <main id="hud" class="hud ui-element">
+      <div class="tz-switcher" role="tablist" aria-label="Zona horaria">
+        <button
+          class="tz-btn active"
+          type="button"
+          data-tz="Europe/Madrid"
+          role="tab"
+          aria-selected="true"
+        >
+          🇪🇸 España
+        </button>
+        <button
+          class="tz-btn"
+          type="button"
+          data-tz="America/Argentina/Buenos_Aires"
+          role="tab"
+          aria-selected="false"
+        >
+          🇦🇷 Argentina
+        </button>
+      </div>
+      <p id="tz-mini" class="tz-mini"></p>
+
+      <span id="kicker" class="kicker">Cuenta regresiva para el 2027</span>
+
+      <div
+        id="countdown"
+        class="countdown"
+        aria-label="Tiempo restante para 2027"
+      >
+        <div class="cd-box">
+          <span id="cd-d" class="cd-num">00</span>
+          <span class="cd-lbl">Días</span>
+        </div>
+        <div class="cd-box">
+          <span id="cd-h" class="cd-num">00</span>
+          <span class="cd-lbl">Horas</span>
+        </div>
+        <div class="cd-box">
+          <span id="cd-m" class="cd-num">00</span>
+          <span class="cd-lbl">Min</span>
+        </div>
+        <div class="cd-box">
+          <span id="cd-s" class="cd-num">00</span>
+          <span class="cd-lbl">Seg</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button
+          id="letter-reveal-btn"
+          class="letter-reveal-btn hidden"
+          type="button"
+        >
+          💌 Leer carta
+        </button>
+      </div>
+
+      <nav class="dock" aria-label="Recuerdos y deseos">
+        <button class="dock-btn" type="button" data-modal="message">
+          🎆 Tu mensaje
+        </button>
+        <button class="dock-btn" type="button" data-modal="wishes">
+          ✨ 12 deseos
+        </button>
+      </nav>
+
+      <p id="status-msg" class="status-msg">
+        Toca el cielo para lanzar fuegos · Toca los farolillos para leer
+        recuerdos
+      </p>
+    </main>
+
+    <!-- Modal reutilizable -->
+    <div id="modal" class="modal-backdrop" aria-hidden="true">
+      <div id="card-frame" class="card-frame">
+        <button
+          id="close-modal"
+          class="close-btn"
+          type="button"
+          aria-label="Cerrar"
+        >
+          &times;
+        </button>
+        <div id="card-body" class="card-body"></div>
+      </div>
+    </div>
+
+    <script src="audio.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
